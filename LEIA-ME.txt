@@ -1,0 +1,27 @@
+UM DIA NO LAR — v1.0 (protótipo jogável)
+Agência ELO | Projeto Integrador — Técnico em Multimídia
+
+COMO ABRIR
+Extraia todos os arquivos do ZIP para a mesma pasta. Abra index.html no Chrome ou Edge.
+Também há uma versão independente, Um_Dia_no_Lar.html, com todos os recursos incorporados.
+Para publicar: envie index.html, style.css, game.js e a pasta assets para uma hospedagem estática.
+
+CONTROLES
+WASD ou setas: andar | E: interagir | Espaço/Enter: avançar diálogo
+I: mochila | M: diário | J: álbum | Esc: pausa
+Clique/toque em um marcador para caminhar até o ponto e interagir.
+No celular, use os botões direcionais ou toque no cenário.
+O mapa permite visitar ambientes desbloqueados.
+
+ESTRUTURA
+index.html — telas e interface
+style.css — visual e responsividade
+game.js — configurações de mapa (ROOMS), missões (Q), objetos (ITEMS), pontos de interação (T), controles, salvamento e lógica.
+assets/ — artes conceituais adaptadas, retratos e sprites.
+
+NOTAS
+Progresso salvo no navegador quando o armazenamento local está disponível. Não utiliza cadastro, servidor ou coleta de dados.
+As artes foram adaptadas para cenários estáticos, com NPCs integrados e pontos de interação sobrepostos. A movimentação do protagonista é independente. As salas são conectadas pelo menu de mapa. Os efeitos sonoros são sintetizados; não há trilha musical de fundo.
+As imagens não representam a planta real do Lar. O evento e seus personagens são fictícios.
+O Instagram informado no briefing é utilizado como contato. Confirme o endereço e as formas oficiais de contribuição antes de publicar. Nenhuma chave Pix foi incluída.
+O compartilhamento do jogo depende da hospedagem pública; no arquivo local, compartilha-se o perfil institucional.
