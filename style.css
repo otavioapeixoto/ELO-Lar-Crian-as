@@ -8461,3 +8461,613 @@ input:checked
 
 }
 
+
+/* ========================================
+   JOGO - UM DIA NO LAR
+======================================== */
+
+.jogo-lar {
+    position: relative;
+
+    width: 100%;
+
+    background: var(--verde);
+
+    padding: 75px 0;
+
+    overflow: hidden;
+}
+
+
+/* ========================================
+   CONTAINER
+======================================== */
+
+.jogo-lar-container {
+    width: min(88%, 1450px);
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.15fr)
+        minmax(0, 1fr);
+
+    gap: 85px;
+
+    align-items: center;
+}
+
+
+/* ========================================
+   ÁREA DA GALERIA
+======================================== */
+
+.jogo-lar-imagem {
+    position: relative;
+
+    width: 100%;
+
+    max-width: 680px;
+
+    margin: 0 auto 25px;
+
+    min-width: 0;
+}
+
+
+/* FUNDO AMARELO DECORATIVO */
+
+.jogo-lar-imagem-fundo {
+    position: absolute;
+
+    inset: 15px -15px -15px 15px;
+
+    background: var(--amarelo);
+
+    border-radius: 28px;
+
+    transform: rotate(-2deg);
+}
+
+
+/* ========================================
+   GALERIA
+======================================== */
+
+.jogo-galeria {
+    position: relative;
+
+    width: 100%;
+
+    border-radius: 26px;
+
+    overflow: hidden;
+
+    background: #315d50;
+
+    box-shadow:
+        0 12px 30px
+        rgba(49, 93, 80, 0.18);
+}
+
+
+/* ÁREA VISÍVEL */
+
+.jogo-galeria-viewport {
+    width: 100%;
+
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+}
+
+
+/* FAIXA DE IMAGENS */
+
+.jogo-galeria-track {
+    display: flex;
+
+    width: 100%;
+    height: 100%;
+
+    transition:
+        transform 0.8s
+        cubic-bezier(.22, .75, .2, 1);
+}
+
+
+/* CADA IMAGEM */
+
+.jogo-slide {
+    flex: 0 0 100%;
+
+    min-width: 0;
+
+    height: 100%;
+}
+
+
+.jogo-slide img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    object-position: center;
+}
+
+
+/* ========================================
+   SETAS DA GALERIA
+======================================== */
+
+.jogo-seta {
+    position: absolute;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    z-index: 3;
+
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: var(--off-white);
+
+    color: #315d50;
+
+    font-size: 28px;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease;
+}
+
+
+.jogo-seta:hover {
+    background: var(--amarelo);
+
+    transform:
+        translateY(-50%)
+        scale(1.08);
+}
+
+
+.jogo-anterior {
+    left: 14px;
+}
+
+
+.jogo-proximo {
+    right: 14px;
+}
+
+
+/* ========================================
+   INDICADORES
+======================================== */
+
+.jogo-indicadores {
+    position: absolute;
+
+    left: 50%;
+
+    bottom: -43px;
+
+    transform: translateX(-50%);
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+}
+
+
+.jogo-indicador {
+    width: 10px;
+    height: 10px;
+
+    padding: 0;
+
+    border: 0;
+
+    border-radius: 999px;
+
+    background:
+        rgba(255, 244, 213, 0.45);
+
+    cursor: pointer;
+
+    transition:
+        width 0.3s ease,
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+
+.jogo-indicador:hover {
+    background: var(--off-white);
+
+    transform: scale(1.1);
+}
+
+
+.jogo-indicador.ativo {
+    width: 28px;
+
+    background: var(--amarelo);
+}
+
+
+/* ========================================
+   CONTEÚDO
+======================================== */
+
+.jogo-lar-conteudo {
+    width: 100%;
+
+    min-width: 0;
+
+    max-width: 580px;
+
+    color: var(--off-white);
+}
+
+
+/* TEXTO PEQUENO */
+
+.jogo-lar-tag {
+    display: block;
+
+    margin-bottom: 12px;
+
+    font-family: var(--fonte-texto);
+
+    font-size: 13px;
+
+    font-weight: 400;
+
+    letter-spacing: 2px;
+
+    color: var(--amarelo);
+}
+
+
+/* TÍTULO PRINCIPAL */
+
+.jogo-lar-conteudo h2 {
+    margin: 0 0 12px;
+
+    font-family: var(--fonte-titulo);
+
+    font-size: clamp(48px, 4.3vw, 68px);
+
+    font-weight: 400;
+
+    line-height: 1.04;
+
+    color: var(--off-white);
+}
+
+
+/* FRASE DE IMPACTO */
+
+.jogo-lar-conteudo h3 {
+    margin: 0 0 24px;
+
+    font-family: var(--fonte-titulo);
+
+    font-size: clamp(24px, 2.1vw, 32px);
+
+    font-weight: 400;
+
+    line-height: 1.15;
+
+    color: var(--amarelo);
+}
+
+
+/* PARÁGRAFOS */
+
+.jogo-lar-conteudo p {
+    margin: 0 0 16px;
+
+    max-width: 550px;
+
+    font-family: var(--fonte-texto);
+
+    font-size: 15px;
+
+    font-weight: 400;
+
+    line-height: 1.6;
+
+    color: var(--off-white);
+}
+
+
+/* FRASE FINAL */
+
+.jogo-lar-conteudo .jogo-lar-destaque {
+    margin: 20px 0 25px;
+
+    font-size: 16px;
+
+    color: var(--off-white);
+}
+
+
+/* ========================================
+   BOTÃO JOGAR AGORA
+======================================== */
+
+.jogo-lar .jogo-lar-botao {
+    position: relative;
+
+    width: fit-content;
+
+    min-width: 155px;
+    min-height: 48px;
+
+    padding: 11px 22px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 18px;
+
+    border-radius: 999px;
+
+    border: 2px solid transparent;
+
+    background: var(--off-white);
+
+    color: #315d50;
+
+    font-family: var(--fonte-texto);
+
+    font-size: 15px;
+
+    font-weight: 400;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transform: translateY(0);
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+/* SETA DO BOTÃO */
+
+.jogo-lar .jogo-lar-botao span {
+    display: inline-block;
+
+    font-size: 20px;
+
+    line-height: 1;
+
+    transform: translateX(0);
+
+    transition:
+        transform 0.25s ease;
+}
+
+
+/* HOVER */
+
+.jogo-lar .jogo-lar-botao:hover,
+.jogo-lar .jogo-lar-botao:focus-visible {
+    background-color: var(--amarelo);
+
+    color: #315d50;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px
+        rgba(49, 93, 80, 0.15);
+}
+
+
+.jogo-lar .jogo-lar-botao:hover span,
+.jogo-lar .jogo-lar-botao:focus-visible span {
+    transform: translateX(4px);
+}
+
+
+/* CLIQUE */
+
+.jogo-lar .jogo-lar-botao:active {
+    transform: translateY(0) scale(0.97);
+}
+
+
+/* ========================================
+   ANIMAÇÕES DE ENTRADA
+======================================== */
+
+.jogo-reveal {
+    opacity: 1;
+}
+
+
+.jogo-reveal.jogo-pendente {
+    opacity: 0;
+
+    transform: translateY(30px);
+}
+
+
+.jogo-reveal.jogo-visivel {
+    opacity: 1;
+
+    transform: translateY(0);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s
+        cubic-bezier(.2, .8, .2, 1);
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1050px) {
+
+    .jogo-lar-container {
+        gap: 50px;
+    }
+
+    .jogo-lar-conteudo h2 {
+        font-size: 48px;
+    }
+
+    .jogo-lar-conteudo h3 {
+        font-size: 26px;
+    }
+
+}
+
+
+/* ========================================
+   TABLET E MOBILE
+======================================== */
+
+@media (max-width: 850px) {
+
+    .jogo-lar {
+        padding: 65px 0;
+    }
+
+    .jogo-lar-container {
+        width: min(88%, 650px);
+
+        grid-template-columns: 1fr;
+
+        gap: 65px;
+    }
+
+    .jogo-lar-imagem {
+        max-width: 100%;
+    }
+
+    .jogo-lar-conteudo {
+        max-width: 100%;
+    }
+
+}
+
+
+/* ========================================
+   MOBILE PEQUENO
+======================================== */
+
+@media (max-width: 480px) {
+
+    .jogo-lar {
+        padding: 50px 0;
+    }
+
+    .jogo-lar-container {
+        width: calc(100% - 40px);
+
+        gap: 55px;
+    }
+
+    .jogo-lar-imagem-fundo {
+        inset: 10px -10px -10px 10px;
+
+        border-radius: 20px;
+    }
+
+    .jogo-galeria {
+        border-radius: 20px;
+    }
+
+    .jogo-lar-conteudo h2 {
+        font-size: 43px;
+    }
+
+    .jogo-lar-conteudo h3 {
+        font-size: 25px;
+    }
+
+    .jogo-lar-conteudo p {
+        font-size: 14px;
+    }
+
+    .jogo-seta {
+        width: 32px;
+        height: 32px;
+
+        font-size: 23px;
+    }
+
+    .jogo-anterior {
+        left: 8px;
+    }
+
+    .jogo-proximo {
+        right: 8px;
+    }
+
+    .jogo-indicadores {
+        bottom: -32px;
+    }
+
+}
+
+
+/* ========================================
+   ACESSIBILIDADE
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .jogo-galeria-track,
+    .jogo-reveal,
+    .jogo-lar .jogo-lar-botao,
+    .jogo-lar .jogo-lar-botao span,
+    .jogo-seta,
+    .jogo-indicador {
+        transition: none;
+    }
+
+    .jogo-reveal.jogo-pendente {
+        opacity: 1;
+        transform: none;
+    }
+
+}

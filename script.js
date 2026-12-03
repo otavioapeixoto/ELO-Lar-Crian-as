@@ -2726,3 +2726,299 @@ elementosPodcast.forEach((elemento) => {
     observerPodcast.observe(elemento);
 
 });
+
+
+/* =========================================================
+   JOGO - GALERIA E ANIMAÇÕES
+========================================================= */
+
+(() => {
+
+    const secaoJogo = document.querySelector(".jogo-lar");
+
+    if (!secaoJogo) return;
+
+    const reduzirMovimento = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+
+    /* ========================================
+       ANIMAÇÃO DE ENTRADA
+    ======================================== */
+
+    const elementosJogo =
+        secaoJogo.querySelectorAll(".jogo-reveal");
+
+
+    if (
+        !reduzirMovimento.matches &&
+        "IntersectionObserver" in window
+    ) {
+
+        const observerJogo = new IntersectionObserver(
+            (entries, observer) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add(
+                            "jogo-visivel"
+                        );
+
+                        entry.target.classList.remove(
+                            "jogo-pendente"
+                        );
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            },
+            {
+                threshold: 0.12
+            }
+        );
+
+
+        elementosJogo.forEach(elemento => {
+
+            elemento.classList.add("jogo-pendente");
+
+            observerJogo.observe(elemento);
+
+        });
+
+    }
+
+
+    /* ========================================
+       ELEMENTOS DA GALERIA
+    ======================================== */
+
+    const jogoTrack =
+        secaoJogo.querySelector(".jogo-galeria-track");
+
+    const jogoSlides =
+        secaoJogo.querySelectorAll(".jogo-slide");
+
+    const jogoIndicadores =
+        secaoJogo.querySelectorAll(".jogo-indicador");
+
+    const jogoAnterior =
+        secaoJogo.querySelector(".jogo-anterior");
+
+    const jogoProximo =
+        secaoJogo.querySelector(".jogo-proximo");
+
+    const jogoGaleria =
+        secaoJogo.querySelector(".jogo-lar-imagem");
+
+
+    if (!jogoTrack || !jogoSlides.length) return;
+
+
+    let jogoSlideAtual = 0;
+
+    let intervaloJogo = null;
+
+    let mouseNaGaleria = false;
+
+    let focoNaGaleria = false;
+
+
+    /* ========================================
+       MOSTRAR IMAGEM
+    ======================================== */
+
+    function mostrarSlideJogo(indice) {
+
+        jogoSlideAtual =
+            (indice + jogoSlides.length)
+            % jogoSlides.length;
+
+
+        jogoTrack.style.transform =
+            `translateX(-${jogoSlideAtual * 100}%)`;
+
+
+        jogoIndicadores.forEach(
+            (indicador, index) => {
+
+                const ativo = index === jogoSlideAtual;
+
+                indicador.classList.toggle(
+                    "ativo",
+                    ativo
+                );
+
+                indicador.setAttribute(
+                    "aria-current",
+                    ativo ? "true" : "false"
+                );
+
+            }
+        );
+
+
+        jogoSlides.forEach((slide, index) => {
+
+            slide.setAttribute(
+                "aria-hidden",
+                index === jogoSlideAtual
+                    ? "false"
+                    : "true"
+            );
+
+        });
+
+    }
+
+
+    /* ========================================
+       SETAS
+    ======================================== */
+
+    jogoAnterior?.addEventListener("click", () => {
+
+        mostrarSlideJogo(jogoSlideAtual - 1);
+
+        iniciarGaleriaJogo();
+
+    });
+
+
+    jogoProximo?.addEventListener("click", () => {
+
+        mostrarSlideJogo(jogoSlideAtual + 1);
+
+        iniciarGaleriaJogo();
+
+    });
+
+
+    /* ========================================
+       INDICADORES
+    ======================================== */
+
+    jogoIndicadores.forEach((indicador, index) => {
+
+        indicador.addEventListener("click", () => {
+
+            mostrarSlideJogo(index);
+
+            iniciarGaleriaJogo();
+
+        });
+
+    });
+
+
+    /* ========================================
+       AUTOPLAY
+    ======================================== */
+
+    function pausarGaleriaJogo() {
+
+        clearInterval(intervaloJogo);
+
+        intervaloJogo = null;
+
+    }
+
+
+    function iniciarGaleriaJogo() {
+
+        pausarGaleriaJogo();
+
+
+        if (
+            jogoSlides.length <= 1 ||
+            reduzirMovimento.matches ||
+            mouseNaGaleria ||
+            focoNaGaleria ||
+            document.hidden
+        ) {
+            return;
+        }
+
+
+        intervaloJogo = setInterval(() => {
+
+            mostrarSlideJogo(jogoSlideAtual + 1);
+
+        }, 4500);
+
+    }
+
+
+    /* ========================================
+       PAUSAR AO PASSAR O MOUSE
+    ======================================== */
+
+    jogoGaleria?.addEventListener("mouseenter", () => {
+
+        mouseNaGaleria = true;
+
+        pausarGaleriaJogo();
+
+    });
+
+
+    jogoGaleria?.addEventListener("mouseleave", () => {
+
+        mouseNaGaleria = false;
+
+        iniciarGaleriaJogo();
+
+    });
+
+
+    /* ========================================
+       PAUSAR AO NAVEGAR PELO TECLADO
+    ======================================== */
+
+    jogoGaleria?.addEventListener("focusin", () => {
+
+        focoNaGaleria = true;
+
+        pausarGaleriaJogo();
+
+    });
+
+
+    jogoGaleria?.addEventListener("focusout", event => {
+
+        if (!jogoGaleria.contains(event.relatedTarget)) {
+
+            focoNaGaleria = false;
+
+            iniciarGaleriaJogo();
+
+        }
+
+    });
+
+
+    /* ========================================
+       PAUSAR QUANDO TROCAR DE GUIA
+    ======================================== */
+
+    document.addEventListener(
+        "visibilitychange",
+        iniciarGaleriaJogo
+    );
+
+
+    /* ========================================
+       INICIALIZAR
+    ======================================== */
+
+    mostrarSlideJogo(0);
+
+    iniciarGaleriaJogo();
+
+})();
